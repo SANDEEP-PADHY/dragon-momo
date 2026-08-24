@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #121216;
+  --primary-red: #dc2626;
+  --crimson-dark: #991b1b;
+  --charcoal-ink: #121216;
+  --smoke-grey: #4b4b58;
+  --surface-warm: #f8f8fa;
+  --surface-subtle: #f3f3f6;
+  --glass-surface: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.9);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    selection-background-color: #dc2626;
+    selection-color: #ffffff;
+  }
+
+  ::selection {
+    background-color: #dc2626;
+    color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-syne), var(--font-display), system-ui, sans-serif;
+  }
+}
+
+/* Custom Neo-Brutalist & Glassmorphism Utilities */
+.brutal-border {
+  border: 3px solid #121216;
+}
+
+.brutal-border-2 {
+  border: 2px solid #121216;
+}
+
+.brutal-shadow {
+  box-shadow: 4px 4px 0px 0px #121216;
+}
+
+.brutal-shadow-sm {
+  box-shadow: 2px 2px 0px 0px #121216;
+}
+
+.brutal-shadow-lg {
+  box-shadow: 6px 6px 0px 0px #121216;
+}
+
+.brutal-shadow-xl {
+  box-shadow: 8px 8px 0px 0px #121216;
+}
+
+.brutal-shadow-red {
+  box-shadow: 4px 4px 0px 0px #dc2626;
+}
+
+.brutal-shadow-red-lg {
+  box-shadow: 6px 6px 0px 0px #dc2626;
+}
+
+.brutal-btn-hover {
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-btn-hover:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0px 0px #121216;
+}
+
+.brutal-btn-hover:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #121216;
+}
+
+.brutal-card-hover {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0px 0px #121216;
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid #121216;
+  box-shadow: 3px 3px 0px 0px #121216;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+}
+
+.glass-panel-dark {
+  background: rgba(18, 18, 22, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Subtle Chinese Lattice Border Effect */
+.chinese-lattice-border {
+  background-image: radial-gradient(#dc2626 0.75px, transparent 0.75px), radial-gradient(#121216 0.75px, #ffffff 0.75px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f4f6;
+  border-left: 2px solid #121216;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dc2626;
+  border: 2px solid #121216;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #991b1b;
+}
+
+/* Noise overlay */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Flame animation */
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.06) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+.animate-flame {
+  animation: flame-flicker 2.5s ease-in-out infinite;
+}
+
+/* Dragon float */
+@keyframes dragon-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.animate-dragon-float {
+  animation: dragon-float 6s ease-in-out infinite;
+}
